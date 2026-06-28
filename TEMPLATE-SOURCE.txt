@@ -1,0 +1,9 @@
+DUPLIKAT Z TEMPLATE
+===================
+Zdroj: C:\Dev\tauri-starter
+Vytvorene: 2026-06-28
+Ucel: Remote PC control agent (Tailscale + shell + Dev Workstation)
+
+Poznamka:
+- tauri-starter je chraneny master template
+- tento projekt je pracovna kopie, tu robime vsetky zmeny

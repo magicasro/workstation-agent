@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme-variables.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --app-corner-radius: 12px;
+  }
+
+  /* Square corners - used on Windows/Linux when fullscreen */
+  .square-corners {
+    --app-corner-radius: 0px;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+    cursor: default;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    overscroll-behavior: none;
+    min-height: 100vh;
+    min-width: 100vw;
+    overflow: hidden;
+    position: relative;
+  }
+
+  svg {
+    color: inherit;
+  }
+
+  /* Allow text selection in specific areas */
+  input,
+  textarea,
+  [contenteditable='true'] {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    cursor: text !important;
+  }
+
+  /* Utility class for when pointer cursor is explicitly needed */
+  .cursor-pointer {
+    cursor: pointer !important;
+  }
+
+  /* Required for drag regions to work with touch/pen on Windows */
+  *[data-tauri-drag-region] {
+    -webkit-app-region: drag;
+    app-region: drag;
+  }
+}
+
+@layer components {
+  .project-rail-btn {
+    @apply relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors;
+    cursor: pointer !important;
+  }
+
+  .project-rail-btn:hover {
+    @apply border-border bg-muted/50;
+  }
+
+  .project-rail-btn-active {
+    @apply border-border bg-muted;
+    box-shadow: inset 2px 0 0 hsl(var(--foreground));
+  }
+
+  .project-rail-mark {
+    @apply block h-5 w-5 rounded-md bg-foreground;
+    box-shadow: inset 0 0 0 2px hsl(var(--background));
+  }
+
+  .project-rail-icon-wrap {
+    @apply flex items-center justify-center;
+  }
+
+  .project-rail-fallback {
+    @apply hidden text-[10px] font-medium text-muted-foreground;
+  }
+
+  .project-archive-search {
+    @apply h-9 min-w-[200px] rounded-lg border border-border bg-background px-3 text-sm outline-none transition-colors;
+    cursor: text !important;
+  }
+
+  .project-archive-search:focus {
+    @apply border-ring;
+  }
+
+  .project-archive-card {
+    @apply flex w-full items-center gap-3 rounded-xl border border-border bg-card p-4 text-left transition-colors;
+    cursor: pointer !important;
+  }
+
+  .project-archive-card:hover {
+    @apply border-ring/50 bg-muted/40;
+  }
+
+  .project-archive-card-icon {
+    @apply relative flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/30;
+  }
+
+  .project-archive-initials {
+    @apply absolute text-[9px] font-medium text-muted-foreground opacity-0 transition-opacity;
+  }
+
+  .project-archive-card:hover .project-archive-initials {
+    @apply opacity-100;
+  }
+
+  .project-archive-card:hover .project-archive-card-icon svg {
+    @apply opacity-30;
+  }
+
+  .project-collection {
+    @apply mb-12 last:mb-0;
+  }
+
+  .project-collection-header {
+    @apply mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3;
+  }
+
+  .project-kind-section {
+    @apply space-y-3;
+  }
+
+  .project-kind-title {
+    @apply flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground;
+  }
+
+  .category-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground transition-colors;
+    cursor: pointer !important;
+  }
+
+  .category-chip:hover {
+    @apply border-ring/40 bg-muted/50 text-foreground;
+  }
+
+  .category-chip.active {
+    @apply border-foreground/30 bg-foreground text-background;
+  }
+}
